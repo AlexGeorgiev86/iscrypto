@@ -11,7 +11,7 @@ import net.sqlcipher.database.SupportFactory
 @Database(
     entities = [TickerEntity::class],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class CryptoDatabase : RoomDatabase() {
 

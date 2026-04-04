@@ -1,19 +1,19 @@
 [versions]
-agp = "8.7.3"
-kotlin = "2.0.21"
+agp = "8.9.0"
+kotlin = "2.1.20"
 coreKtx = "1.13.1"
 lifecycleRuntimeKtx = "2.8.1"
 activityCompose = "1.9.0"
-composeBom = "2024.05.00"
+composeBom = "2024.12.01"
 navigationCompose = "2.7.7"
-hilt = "2.51.1"
+hilt = "2.53.1"
 hiltNavigationCompose = "1.2.0"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 room = "2.6.1"
 coroutines = "1.8.1"
 gson = "2.11.0"
-ksp = "2.2.0-2.0.2"
+ksp = "2.1.20-1.0.32"
 sqlcipher = "4.5.4"
 securityCrypto = "1.0.0"
 
@@ -43,6 +43,7 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 sqlcipher = { group = "net.zetetic", name = "android-database-sqlcipher", version.ref = "sqlcipher" }
 security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

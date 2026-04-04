@@ -41,6 +41,10 @@ android {
     buildFeatures {
         compose = true
     }
+
+    ksp {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
 }
 
 dependencies {
@@ -69,4 +73,5 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.sqlcipher)
     implementation(libs.security.crypto)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 }
