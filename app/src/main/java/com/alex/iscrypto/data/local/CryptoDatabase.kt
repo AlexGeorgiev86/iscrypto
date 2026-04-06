@@ -5,8 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.alex.iscrypto.data.model.TickerEntity
-import net.sqlcipher.database.SQLiteDatabase
-import net.sqlcipher.database.SupportFactory
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
 @Database(
     entities = [TickerEntity::class],
@@ -19,17 +18,12 @@ abstract class CryptoDatabase : RoomDatabase() {
 
     companion object {
         fun create(context: Context, passphrase: ByteArray): CryptoDatabase {
-            val factory = SupportFactory(
-                SQLiteDatabase.getBytes(
-                    passphrase.toString(Charsets.UTF_8).toCharArray()
-                )
-            )
             return Room.databaseBuilder(
                 context,
                 CryptoDatabase::class.java,
                 "crypto.db"
             )
-                .openHelperFactory(factory)
+                .openHelperFactory(SupportOpenHelperFactory(passphrase))
                 .fallbackToDestructiveMigration()
                 .build()
         }

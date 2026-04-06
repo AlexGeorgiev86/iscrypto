@@ -26,6 +26,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alex.iscrypto.data.model.TickerEntity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
+import com.alex.iscrypto.R
+import com.alex.iscrypto.util.formatPercent
+import com.alex.iscrypto.util.formatPrice
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,12 +42,12 @@ fun TickerDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(uiState.ticker?.symbol ?: "Detail") },
+                title = { Text(uiState.ticker?.symbol ?: stringResource(R.string.detail)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.cd_back)
                         )
                     }
                 }
@@ -58,7 +62,7 @@ fun TickerDetailScreen(
                         .padding(padding),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Loading...")
+                    Text(stringResource(R.string.loading))
                 }
             }
 
@@ -78,7 +82,7 @@ fun TickerDetailScreen(
                         .padding(padding),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Ticker not found")
+                    Text(stringResource(R.string.ticker_not_found))
                 }
             }
         }
@@ -93,21 +97,21 @@ private fun TickerDetailContent(
     val fields = remember(ticker) {
         listOf(
             "Symbol" to ticker.symbol,
-            "Price change" to ticker.priceChange,
-            "Price change percent" to ticker.priceChangePercent,
-            "Weighted avg price" to ticker.weightedAvgPrice,
-            "Prev close price" to ticker.prevClosePrice,
-            "Last price" to ticker.lastPrice,
-            "Last qty" to ticker.lastQty,
-            "Bid price" to ticker.bidPrice,
-            "Bid qty" to ticker.bidQty,
-            "Ask price" to ticker.askPrice,
-            "Ask qty" to ticker.askQty,
-            "Open price" to ticker.openPrice,
-            "High price" to ticker.highPrice,
-            "Low price" to ticker.lowPrice,
-            "Volume" to ticker.volume,
-            "Quote volume" to ticker.quoteVolume,
+            "Price change" to ticker.priceChange.formatPrice(),
+            "Price change percent" to ticker.priceChangePercent.formatPercent(),
+            "Weighted avg price" to ticker.weightedAvgPrice.formatPrice(),
+            "Prev close price" to ticker.prevClosePrice.formatPrice(),
+            "Last price" to ticker.lastPrice.formatPrice(),
+            "Last qty" to ticker.lastQty.formatPrice(),
+            "Bid price" to ticker.bidPrice.formatPrice(),
+            "Bid qty" to ticker.bidQty.formatPrice(),
+            "Ask price" to ticker.askPrice.formatPrice(),
+            "Ask qty" to ticker.askQty.formatPrice(),
+            "Open price" to ticker.openPrice.formatPrice(),
+            "High price" to ticker.highPrice.formatPrice(),
+            "Low price" to ticker.lowPrice.formatPrice(),
+            "Volume" to ticker.volume.formatPrice(),
+            "Quote volume" to ticker.quoteVolume.formatPrice(),
             "Open time" to ticker.openTime.toString(),
             "Close time" to ticker.closeTime.toString(),
             "First ID" to ticker.firstId.toString(),

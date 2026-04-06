@@ -3,7 +3,9 @@ package com.alex.iscrypto.ui.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alex.iscrypto.R
 import com.alex.iscrypto.data.repository.TickerRepository
+import com.alex.iscrypto.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,7 +36,10 @@ class TickerDetailViewModel @Inject constructor(
                 val ticker = repository.getTickerBySymbol(symbol)
                 _uiState.update { it.copy(ticker = ticker, isLoading = false) }
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message, isLoading = false) }
+                _uiState.update { it.copy(
+                    error = UiText.StringResource(R.string.error_generic),
+                    isLoading = false
+                ) }
             }
         }
     }

@@ -74,4 +74,9 @@ dependencies {
     implementation(libs.sqlcipher)
     implementation(libs.security.crypto)
     implementation(libs.androidx.lifecycle.runtime.compose)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.turbine)
+    testImplementation(libs.coroutines.test)
 }

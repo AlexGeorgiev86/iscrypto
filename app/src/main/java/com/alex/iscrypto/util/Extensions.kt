@@ -1,8 +1,18 @@
 package com.alex.iscrypto.util
 
+import com.alex.iscrypto.R
 import java.io.IOException
 
-fun Throwable.toUserMessage(): String = when (this) {
-    is IOException -> "Couldn't load data. Check your connection."
-    else -> "Something went wrong. Please try again."
+fun Throwable.toUserMessage(): UiText = when (this) {
+    is IOException -> UiText.StringResource(R.string.error_no_connection)
+    else -> UiText.StringResource(R.string.error_generic)
 }
+
+fun String.formatPrice(): String =
+    this.toBigDecimalOrNull()
+        ?.stripTrailingZeros()
+        ?.toPlainString() ?: this
+
+fun String.formatPercent(): String =
+    this.toBigDecimalOrNull()
+        ?.let { "%.2f%%".format(it) } ?: this

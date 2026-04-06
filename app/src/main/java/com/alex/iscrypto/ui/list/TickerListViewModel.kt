@@ -2,8 +2,10 @@ package com.alex.iscrypto.ui.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alex.iscrypto.R
 import com.alex.iscrypto.data.repository.TickerRepository
 import com.alex.iscrypto.util.NetworkMonitor
+import com.alex.iscrypto.util.UiText
 import com.alex.iscrypto.util.toUserMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -60,29 +62,33 @@ class TickerListViewModel @Inject constructor(
             try {
                 repository.refresh()
             } catch (e: IOException) {
-                delay(300L) // let the animation complete
+                delay(300L)
                 _uiState.update {
                     it.copy(
                         isRefreshing = false,
                         isLoading = false,
                         error = if (it.tickers.isEmpty())
-                            "Couldn't load data. Check your connection."
+                            UiText.StringResource(R.string.error_no_connection)
                         else
-                            "Couldn't refresh. Showing cached results."
+                            UiText.StringResource(R.string.error_refresh_failed)
                     )
                 }
                 return@launch
             } catch (e: Exception) {
-                delay(300L) // let the animation complete
+                delay(300L)
                 _uiState.update { it.copy(
                     isRefreshing = false,
                     isLoading = false,
-                    error = "Something went wrong. Please try again."
+                    error = UiText.StringResource(R.string.error_generic)
                 ) }
                 return@launch
             } finally {
                 _uiState.update { it.copy(isRefreshing = false) }
             }
         }
+    }
+
+    fun clearError() {
+        _uiState.update { it.copy(error = null) }
     }
 }
